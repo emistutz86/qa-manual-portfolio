@@ -1,4 +1,4 @@
-# Relatório Executivo de Testes — Ciclo 01 (Pré-Produção)
+# Relatório de Testes — Ciclo 01 (Pré-Produção)
 
 **Data:** Dezembro/2026 | **Ambiente:** Staging | **Status Recomendado:** ⚠️ Go-Live Condicionado (1 Blocker pendente)
 

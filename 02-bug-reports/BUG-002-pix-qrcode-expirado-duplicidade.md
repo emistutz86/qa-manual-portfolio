@@ -3,7 +3,9 @@
 * **Severidade:** Alta (Impacto Financeiro e UX do Responsável)
 * **Prioridade:** Alta (Corrigir antes do Go-Live)
 * **Ambiente:** Staging (Web Angular v1.4.2 | API Spring Boot v1.4.0 | Chrome 131)
-* **Perfil Utilizado:** Responsável Financeiro (`resp.financeiro02@email.com`)
+* **Perfil Utilizado:** Responsável Financeiro (`resp.financeiro02@example.com`)
+* **Origem:** Casos de teste [TC-RES-04](../04-test-cases/casos-responsavel.md) e [TC-SEC-04](../04-test-cases/casos-secretaria.md) · Risco R2
+* **Observação:** este relatório reúne dois comportamentos relacionados (estado obsoleto no front-end e não invalidação do `txid` anterior no back-end). Em um fluxo real, seriam abertos como dois defeitos vinculados.
 
 ## Descrição
 Quando o Responsável acessa uma parcela com QR Code PIX já expirado e clica em **"Gerar Novo PIX"**, a API cria uma nova transação (`txid`), mas o front-end não atualiza o payload do código "Copia e Cola" exibido no modal sem que o usuário recarregue a página inteira (F5). Além disso, no banco/listagem da Secretaria, a mensalidade passa a exibir duas transações ativas simultâneas para a mesma competência.
@@ -33,4 +35,4 @@ Quando o Responsável acessa uma parcela com QR Code PIX já expirado e clica em
 * **Response Status:** `201 Created`
 * **Payload retornado pela API:** Novo `txid: "e99182b74c..."`
 * **Valor copiado pelo botão da UI:** Permaneceu com `txid` anterior `"a44019f21b..."`
-* **Anexo:** `[Inserir print da aba Network comparando o retorno JSON com o valor em tela]`
+* **Evidência (texto):** O retorno da API trouxe o `txid` `e99182b74c...`, mas o botão "Copiar Código PIX" copiou o código associado ao `txid` anterior `a44019f21b...` até que a página fosse recarregada (F5). Na visão da Secretaria, a competência passou a exibir 2 cobranças PIX pendentes. Reprodutibilidade: 5/5.
